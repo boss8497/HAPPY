@@ -100,3 +100,6 @@ InitTestScene*.unity*
 
 # AI
 *.md
+!/AGENTS.md
+!/.agents/skills/source-command-check-gameinfo/SKILL.md
+!/.agents/skills/source-command-save/SKILL.md
