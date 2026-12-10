@@ -180,6 +180,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b760355b9d9dc4a4d8b6822f9821ccfd
+    m_Address: focusBtn
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b7c9bcc57a3ef324d89b7700822cd0f3
     m_Address: LobbyHUD
     m_ReadOnly: 0
