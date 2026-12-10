@@ -41,7 +41,7 @@ namespace Script.GamePlay.Audio {
             Group   = group;
             ClipKey = clipKey;
             Loop    = loop;
-            return new AudioHandle(GetInstanceID(), Generation);
+            return new AudioHandle(GetInstance(), Generation);
         }
 
         public void ReturnToIdle() {
@@ -55,7 +55,7 @@ namespace Script.GamePlay.Audio {
         }
 
         public bool Matches(AudioHandle handle) {
-            return Busy && handle.InstanceId == GetInstanceID() && handle.Generation == Generation;
+            return Busy && handle.InstanceId == GetInstance() && handle.Generation == Generation;
         }
 
         /// <summary>
@@ -75,9 +75,17 @@ namespace Script.GamePlay.Audio {
             transform.SetParent(null);
             transform.position = position;
         }
+        
+        // Unity 6.6 에서 Object.GetInstanceID() 가 컴파일 에러(obsolete, EntityId 로 대체)라 자체 발급 id 를 쓴다.
+        // 핸들/딕셔너리 키로만 쓰이므로 프로세스 내에서 유일하기만 하면 된다. 0 = 미발급.
+        private static int _nextInstanceId;
+        private        int _instanceId;
 
         public int GetInstance() {
-            return GetInstanceID();
+            if (_instanceId == 0) {
+                _instanceId = ++_nextInstanceId;
+            }
+            return _instanceId;
         }
     }
 }

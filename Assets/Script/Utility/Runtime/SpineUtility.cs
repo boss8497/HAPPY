@@ -25,13 +25,21 @@ namespace Script.Utility.Runtime {
         }
         
         public static TrackEntry StartAnimation(this SkeletonGraphic skeletonGraphic, string aniName, bool loop = false) {
-            var state = skeletonGraphic.AnimationState;
+            // Spine 4.3: SkeletonGraphic 은 렌더러 전용 — AnimationState 는 같은 GameObject 의 애니메이션 컴포넌트(SkeletonAnimation)가 가진다.
+            if (skeletonGraphic == null) {
+                return null;
+            }
+
+            var state = (skeletonGraphic.Animation as IAnimationStateComponent)?.AnimationState;
+            if (state == null) {
+                return null;
+            }
 
             // 🔹 이미 같은 애니메이션이 재생 중이면 return
-            var current = state.GetCurrent(0);
+            var current = state.GetTrack(0);
             if (current is { Animation: not null } &&
                 current.Loop == loop &&
-                current.Animation.Name == aniName.ToString())
+                current.Animation.Name == aniName)
             {
                 return null;
             }

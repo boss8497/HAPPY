@@ -145,7 +145,7 @@ namespace Script.GameInfo.Expression.Editor {
         private static int MakeStateKey(InspectorProperty prop) {
             // targetObject + property path 조합으로 안정적인 키
             var target = prop.Tree?.UnitySerializedObject?.targetObject as UnityEngine.Object;
-            int id     = target != null ? target.GetInstanceID() : 0;
+            int id     = target != null ? target.GetEntityId().GetHashCode() : 0;
             unchecked {
                 return (id * 397) ^ (prop.Path?.GetHashCode() ?? 0);
             }

@@ -64,17 +64,23 @@ namespace Script.GamePlay {
             maxRange = currentAnimation.Duration;
         }
 
+        private void UpdateMesh() {
+            if (skeletonAnimation != null && skeletonAnimation.Renderer is SkeletonRenderer skeletonRenderer) {
+                skeletonRenderer.LateUpdate();
+            }
+        }
+        
         private void SliderValueChanged() {
             if (_isPlaying) StopAnimation();
             var currentAnimation = SkeletonData.FindAnimation(animationName);
-            skeletonAnimation.state.ClearTracks();
-            skeletonAnimation.Skeleton.SetToSetupPose();
-            skeletonAnimation.LateUpdate(); // 즉시 갱신
+            skeletonAnimation.AnimationState.ClearTracks();
+            skeletonAnimation.Skeleton.SetupPose();
+            UpdateMesh();
             maxRange = currentAnimation.Duration;
             skeletonAnimation?.AnimationState?.SetAnimation(0, currentAnimation.Name, false);
             //track.TrackTime = currentAnimationTime;
             skeletonAnimation?.AnimationState?.Update(currentAnimationTime);
-            skeletonAnimation?.LateUpdate();
+            UpdateMesh();
             SceneView.RepaintAll();
         }
 
@@ -99,13 +105,13 @@ namespace Script.GamePlay {
             _isPlaying                   = false;
             currentAnimationTime        = 0;
             skeletonAnimation.timeScale = 1.0f;
-            skeletonAnimation.state.ClearTracks();
-            skeletonAnimation.Skeleton.SetToSetupPose();
-            skeletonAnimation.LateUpdate(); // 즉시 갱신
+            skeletonAnimation.AnimationState.ClearTracks();
+            skeletonAnimation.Skeleton.SetupPose();
+            UpdateMesh();
 
             PlayAnimation("IDLE");
             skeletonAnimation.Update(0);
-            skeletonAnimation.LateUpdate();
+            UpdateMesh();
 
             SceneView.RepaintAll();
         }
@@ -153,26 +159,26 @@ namespace Script.GamePlay {
 
         private void PlayAnimation(string aniName, bool loop = false) {
             skeletonAnimation.AnimationState.ClearTracks();
-            skeletonAnimation.Skeleton.SetToSetupPose();
-            skeletonAnimation.LateUpdate();
+            skeletonAnimation.Skeleton.SetupPose();
+            UpdateMesh();
             skeletonAnimation?.AnimationState?.SetAnimation(0, aniName, loop);
         }
 
 
         private void EditorUpdate() {
             if (_isPlaying && Application.isPlaying == false) {
-                currentAnimationTime = skeletonAnimation.AnimationState.GetCurrent(0).AnimationTime;
+                currentAnimationTime = skeletonAnimation.AnimationState.GetTrack(0).AnimationTime;
                 DeltaTimeUpdate();
                 skeletonAnimation.Update(_deltaTime);
-                skeletonAnimation.LateUpdate();
+                UpdateMesh();
                 EditorUpdateEvent?.Invoke();
                 SceneView.RepaintAll();
-                currentAnimationTime = skeletonAnimation.AnimationState.GetCurrent(0).AnimationTime;
+                currentAnimationTime = skeletonAnimation.AnimationState.GetTrack(0).AnimationTime;
                 if (loopOption == false && currentAnimationTime > maxRange) {
                     currentAnimationTime = 0;
                     StopAnimation();
                     skeletonAnimation.Update(0);
-                    skeletonAnimation.LateUpdate();
+                    UpdateMesh();
                 }
             }
         }

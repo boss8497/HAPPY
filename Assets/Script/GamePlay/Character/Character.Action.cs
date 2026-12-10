@@ -257,7 +257,7 @@ namespace Script.GamePlay.Character {
             }
 
             //애니메이션이 같으면
-            var currentAnimation = SkeletonAnimation.AnimationState.GetCurrent(0);
+            var currentAnimation = SkeletonAnimation.AnimationState.GetTrack(0);
             if (currentAnimation != null && animationName.Equals(currentAnimation.Animation.Name) && currentAnimation.Loop == loop) {
                 return 0;
             }
