@@ -15,7 +15,7 @@ MonoBehaviour:
   atlasAssets:
   - {fileID: 11400000, guid: d82efc93442356741bb2ba57449d7fb1, type: 2}
   scale: 0.01
-  skeletonJSON: {fileID: 4900000, guid: 8828bcfd072b8db4ea07b0b04a085da9, type: 3}
+  skeletonJSON: {fileID: 4900000, guid: 1a4395aebfad0a143b3c13233c40a2bb, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
     requiresBlendModeMaterials: 0

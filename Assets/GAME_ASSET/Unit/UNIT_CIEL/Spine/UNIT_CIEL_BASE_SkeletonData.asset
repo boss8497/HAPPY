@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1b3b4b945939a54ea0b23d3396115fb, type: 3}
   m_Name: UNIT_CIEL_BASE_SkeletonData
   m_EditorClassIdentifier: spine-unity::Spine.Unity.SkeletonDataAsset
-  atlasAssets: []
+  atlasAssets:
+  - {fileID: 11400000, guid: d19d3bb546907f64bad5e5b83a46be31, type: 2}
   scale: 0.01
-  skeletonJSON: {fileID: 4900000, guid: 5cf144d2353c9824687721f0d447cdd0, type: 3}
+  skeletonJSON: {fileID: 4900000, guid: 3eaea45e1b3cf2b47a4bda7a1dec3e24, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
     requiresBlendModeMaterials: 0
